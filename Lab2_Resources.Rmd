@@ -1,0 +1,287 @@
+---
+title: 'Stats 250: Lab 2 Resources'
+author: "Instructional Team"
+date: "`r Sys.Date()`"
+geometry: margin=0.50in
+output:
+  pdf_document:
+    toc: true
+    toc_depth: 3
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+\newpage
+
+## Learning Objectives
+
+1. Simulate the sampling distribution of the sample mean
+2. Understand and apply the Central Limit Theorem (CLT)
+
+
+***
+
+
+## Key Terms
+
+In lecture, you have learned about the following terms:
+
+ - A *parameter* is a fixed numerical value that describes a characteristic of the *population*. Examples include: a population proportion (pi), a population mean (mu), or a population standard deviation (sigma). 
+ 
+ - A *statistic* is a numerical value computed from an observed *sample*. Examples include: a sample proportion (pi.hat), a sample mean (mu.hat), or a sample standard deviation (sigma.hat).
+ 
+- A *sampling distribution* shows how a statistic (such as the sample mean) would vary if we repeatedly took many random samples from the same population. It gives us a picture of the typical behavior of that statistic and how much it fluctuates from sample to sample.
+ 
+
+***
+
+
+## Load External Packages
+
+One powerful benefit of R is that it is an "open-source" programming language. This means that users can create their own functions and make them available for others to use (via an R package). This is not unlike installing new apps on your cell phone beyond the ones installed by the manufacturer.
+
+The instructional team has created some helpful functions in a package called `stats250package`. In addition to this package, we will also be utilizing two other external packages (`ggplot2` and `ggdist`). Load these packages by running the following code chunk:
+
+```{r load_external_packages}
+library(stats250package)
+library(ggplot2)
+library(ggdist)
+```
+
+Without loading these packages (by running the code chunk above), you will not be able to run any of the code chunks below. Loading packages is always done near the top of a document so that package-dependent code falls below. 
+
+
+\newpage
+
+
+## The Population Distribution
+
+The `employee` data set contains the records of *all* 400 employees for a start-up company founded in the early 1990s. The following data were collected in 2000 and contains the following variables:
+
+- `salary`: annual salary (in dollars)
+- `age`: age of the employee (in years)
+- `edu`: years of education (in years)
+- `startsal`: starting salary (in dollars)
+- `jobtime`: time with the company (in months)
+- `prevexp`: previous work experience (in months)
+- `minority`: Minority or Non-Minority
+- `gender`: Female or Male
+- `jobcat`: Clerical, Custodial, or Manager
+- `height`: height (in inches)
+
+Read in the data using the code chunk below. 
+
+```{r read_employee_data}
+employee <- read.csv("employee_2000.csv")
+```
+
+Here's a quick preview of the data set and its variables.
+
+```{r preview_employee_data}
+head(employee)
+```
+
+In the following analysis, we will focus on the `salary` variable - the annual salary (in dollars) of the employee. A histogram of this variable is provided below. 
+
+![](images/salary_histogram.jpeg)
+
+How would we describe the distribution of salaries? 
+
+The distribution of salaries is unimodal and heavily skewed to the right. The median salary is approximately 30,000 dollars with the data falling roughly between 15,000 and 140,000 dollars. There are some (potential) outliers in the upper tail.
+
+What is the average annual salary?  
+
+```{r mean_salary}
+mean(employee$salary)
+```
+
+**Think About It:** Is this value a parameter or a statistic? Why?
+
+
+\newpage
+
+
+## A Sample Distribution
+
+Suppose we didn't have the ability to collect the salaries of *all* 400 employees. But we were still interested in knowing the average annual salary of these employees - what could we do?
+
+We could collect a *sample* of employees, compute the mean of this sample, and use this value as an estimate of the true average annual salary for all 400 employees. The `sampleMean()` function (from the `stats250package`) will help us do this.
+
+**Note:** you will not use the `sampleMean()` function in this lab assignment.
+
+```{r sampleMean_example}
+sampleMean(employee, employee$salary, n = 10, plot = FALSE)
+```
+
+Note: if you get an error that says: could not find function "sampleMean", be sure to run the code chunk named `load_external_packages` near the top of this document.
+
+The code above takes a random sample of 10 observations from the `employee` data set and computes the average salary for this subset of employees. (Note: if you switch the `plot` argument to TRUE, the output will also display a graph of the sample distribution.)
+
+
+What sample mean did you get? Is it the same as your instructor? Is it the same as the student next to you? If you run the code chunk again, do you get the same value?
+
+No! Because statistics vary from sample to sample! 
+
+If we wish to get a better picture of how this statistic fluctuates from sample to sample, we need to simulate its sampling distribution.
+
+
+\newpage
+
+
+## The Sampling Distribution
+
+A sampling distribution shows how a statistic (such as the sample mean) would vary if we repeatedly took many random samples from the same population. It gives us a picture of the typical behavior of that statistic and how much it fluctuates from sample to sample.
+
+We can simulate a sampling distribution using the following steps. 
+
+1. Take a random sample (of size n) from the population of interest
+2. Compute the mean of this sample
+3. Store the value of the sample mean computed in Step 2
+4. Repeat Steps 1 - 3 many, many times 
+5. Create a plot of the stored sample means
+
+
+The `simMeans()` function, used for simulating the sampling distribution of a sample mean, requires two arguments:
+
+- `data`: dataset$variable
+- `n`: sample size  
+
+The function will return a plot of 500 sample means calculated from 500 different random samples of size n. Note: the value of 500 is not the sample size, but rather the number of sample means we want our simulation to compute. 
+
+
+\newpage
+
+
+### Repeated Samples of Size n = 10
+
+Let's start by using repeated random samples of size 10.
+
+```{r simMeans_example_n10}
+simMeans(employee$salary, n = 10)
+```
+
+What are the observational units of this plot? The 500 random samples of 10 employees. 
+
+What are the values shown in this plot? In other words, what does each dot in the plot represent? The average salary for a different random sample of 10 employees.
+
+
+Remember the key features of the population distribution from earlier? The distribution of all employee salaries...
+
+- was centered at a mean of roughly 36,000 dollars
+- had a spread ranging from about 15,000 to 140,000 dollars
+- had a shape that was heavily skewed to the right
+
+
+Let's compare our simulated sampling distribution to this population distribution:
+
+- The simulated sampling distribution has the same center as the population distribution (roughly 36,000)
+- The simulated sampling distribution is narrower than the population distribution
+- The simulated sampling distribution is slightly skewed to the right (but less so than the population distribution)
+
+
+**Think About It:** In terms of center, spread, and shape...what do we expect to happen to the simulated sampling distribution of the sample mean when the size of each sample is increased to 25? 
+
+
+\newpage
+
+
+### Repeated Samples of Size n = 25
+
+**Demo #1**: Simulate the sampling distribution for repeated random samples of size 25. 
+
+```{r demo1, error = T}
+# Replace this text with your code
+
+```
+
+What are the observational units of this plot? 
+
+**Answer:** Replace this text with your answer.
+
+What are the values shown in this plot? In other words, what does each dot in the plot represent?
+
+**Answer:** Replace this text with your answer.
+
+
+When comparing the simulated sampling distributions (n = 10 to n = 25), what do we notice in terms of the center, spread, and shape?
+
+- The simulated sampling distributions have the same center (roughly 36,000)
+- The simulated sampling distribution when n = 25 is narrower than the simulated sampling distribution when n = 10
+- The simulated sampling distribution when n = 25 is approximately bell-shaped (the distribution roughly follows a normal model)
+
+
+\newpage
+
+
+### Repeated Samples of Size n = 100
+
+Finally, let's see what happens to the simulated sampling distribution when we increase the size of our sample to 100. 
+
+```{r simMeans_example_n100}
+simMeans(employee$salary, n = 100)
+```
+
+What are the observational units of this plot? The 500 random samples of 100 employees. 
+
+What are the values shown in this plot? In other words, what does each dot in the plot represent? The average salary for a different random sample of 100 employees.
+
+
+When comparing the simulated sampling distributions (n = 25 to n = 100), what do we notice in terms of the center, spread, and shape?
+
+- The simulated sampling distributions have the same center (roughly 36,000)
+- The simulated sampling distribution when n = 100 is narrower than the simulated sampling distribution when n = 25
+- The simulated sampling distribution when n = 100 is bell-shaped (the distribution follows a normal model)  
+
+
+**Think-Pair-Share:** Consider the following two questions:
+
+1. In which of the three scenarios (n = 10, n = 25, n = 100) would observing a sample mean salary of more than $40,000 be the most unusual (or most unlikely)? Why?
+
+2. Which of the following distributions will be approximately normal if a sample of 100 employees is collected? 
+
+    A. The distribution of salaries for all employees at the company (i.e., the population distribution)  
+    B. The distribution of salaries for the sample of 100 employees (i.e., the sample distribution)  
+    C. The distribution of average salaries for repeated random samples of 100 employees (i.e., the sampling distribution)?
+
+
+\newpage
+
+
+## Big Ideas
+
+The above examples helped us illustrate some very important concepts for sample means, all of which can be found on your formula card. 
+
+**Result #1**: The mean (or center) of the sampling distribution for the sample mean is equal to the mean (or center) of the population distribution. In all of the graphs, we saw that the center was about 36,000.
+
+**Result #2**: The standard deviation (or spread) of the sampling distribution for the sample mean decreases as the sample size is increased.  
+
+**Result #3**: The shape of the sampling distribution for the sample mean was approximately normal when the sample size was large enough. This last conclusion has a specific name -- the **Central Limit Theorem** -- and is one of the most important concepts in statistics. With a large enough sample size, the distribution of the sample mean will be approximately normal even if the underlying population distribution is not normal. And as we increase the sample size, the normal approximation to the distribution of the sample mean gets better and better.
+
+
+Check out the PDF titled *Lecture_3_Review_of_Big_Ideas* (located in the Files window in the lower right corner) for more information about these results. This overview can also be found in the Lecture Summaries section near the back of your course pack.
+
+
+***
+
+
+## The Three Distributions
+
+We have worked with three different types of distributions: 
+
+1. The population distribution
+2. A sample distribution
+3. The sampling distribution
+
+Each one is a little different, but they are all telling us something important. Check out the PDF titled *The_Three_Distributions.pdf* (located in the Files window in the lower right corner) for more information about these distributions. This comparison can also be found on Page 25 of your Interactive Lecture Notes. 
+
+
+***
+
+
+## Lab Assignment
+
+Click on the file titled `Lab2_Assignment.Rmd` in the bottom right window to open up the lab assignment for today. Please do not hesitate to ask questions during lab today - sampling distributions are one of the toughest concepts we cover!
+
+

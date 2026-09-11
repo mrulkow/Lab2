@@ -1,0 +1,322 @@
+---
+title: 'Stats 250: Lab 2 Assignment'
+author: "Your Name"
+date: "`r Sys.Date()`"
+geometry: margin=0.50in
+output:
+  pdf_document:
+    toc: true
+    toc_depth: 3
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+\newpage
+
+## Instructions
+
+Complete the Lab Exercises and In Your Own Words sections below. All lab assignments are out of 24 points with the following breakdown:
+
+- Lab Exercises (14 points): The seven exercises will be graded for correctness and are worth 2 points each. 
+
+- In Your Own Words (10 points): Two of these four questions will be graded for correctness and are worth 4 points each. The remaining two questions will be graded for completion and are worth 1 point each. The instructional team will decide which of the two questions will be evaluated for correctness after the assignment closes.
+
+Upon completion, follow the submission instructions at the bottom of this document. For Lab 2, each student must submit their own lab assignment. For future lab assignments, active approach students enrolled in the same lab section may submit their work in pairs (or teams of three). 
+
+
+## Background
+
+FIFA is a popular soccer video game developed by EA Sports. Listed as the best-selling sports video game in the world, FIFA allows gamers to play soccer matches using real players from all over the world. This data set contains information for every soccer player competing in the MLS (the most popular soccer league in the US). In other words, this data set contains the population of all soccer players in the MLS. (Note: goalkeepers have been removed.) The original file contains over 50 attributes for every player, but we have narrowed it down to the following eight variables.  
+
+1. `club`: team
+2. `position`: primary position (ST - striker, CB - center back, etc.)
+3. `height`: height (in cm)
+4. `salary`: annual salary (in $1000's)
+5. `speed`: speed (out of 100)
+6. `shooting`: shooting ability (out of 100)
+7. `dribbling`: dribbling ability (out of 100)
+8. `defending`: defending ability (out of 100)
+
+[Source](https://www.kaggle.com/datasets/stefanoleone992/fifa-22-complete-player-dataset)
+
+Use the following code chunk to read in the data set. 
+
+```{r readData}
+fifa <- read.csv("fifa.csv", row.names = 1)
+```
+
+You can preview the data below.
+
+```{r previewData}
+head(fifa)
+```
+
+And be sure to load in the required packages!
+
+```{r loadPackages}
+library(stats250package)
+library(ggplot2)
+library(ggdist)
+```
+
+
+## Lab Exercises (14 points)
+
+After reading the background above, complete the following lab exercises. Remember, these exercises are worth 2 points each and are graded for correctness.
+
+\newpage
+
+### Exercise 1
+
+After reading the background above, you are posed with two questions. For each question, identify the type (categorical or quantitative) for the variable of interest. Then, decide whether calculating a proportion or mean would be a more useful summary measure to answer the posed question. Note: you do not have to compute the values for these questions!
+
+1. How many MLS players are listed as strikers (ST)?
+
+- **Variable Type for the Variable of Interest:** categorical or quantitative
+- **Summary Measure:** proportion or mean
+
+
+2. What is the typical income of an MLS player? 
+
+- **Variable Type for the Variable of Interest:** categorical or quantitative
+- **Summary Measure:** proportion or mean
+
+
+
+\newpage
+
+### Exercise 2
+
+A histogram for the variable `height` has been provided to you below. (Note: you will learn how to create histograms in the next lab!)  
+
+![](images/height_histogram.jpeg)
+
+Comment on the shape of the histogram. 
+
+**Answer:** Replace this text with your answer.
+
+
+Compute the average height. 
+
+```{r exercise2, error = T}
+# Replace this comment with your code
+
+```
+
+Is this average a parameter or a statistic?
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+### Exercise 3
+
+Using the variable `height`, create the sampling distribution of the sample mean for random samples of size *10*.  
+
+```{r exercise3, error = T}
+# Replace this comment with your code
+
+```
+
+What are the observational units of this plot?  
+
+**Answer:** Replace this text with your answer.
+
+
+What are the values shown in this plot? In other words, what does each dot in the plot represent? 
+
+**Answer:** Replace this text with your answer. 
+
+
+
+\newpage
+
+### Exercise 4
+
+Using the variable `height`, create the sampling distribution of the sample mean for random samples of size *20*.
+
+```{r exercise4, error = T}
+# Replace this comment with your code
+
+```
+
+This plot -and your plot from Exercise 3 - should result in bell-shaped (i.e., normal) sampling distributions. Recall, the Central Limit Theorem states that we need to take random samples of at least size 25 in order for the resulting sampling distribution to be approximately normal.
+
+Why are these sampling distributions normal even though the sample sizes are less than 25? 
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+### Exercise 5
+
+A histogram for the `defending` variable has been provided to you below. Comment on the shape of the histogram and compute the mean of this variable. 
+
+![](images/defending_histogram.jpeg)
+
+Comment on the shape of the histogram. 
+
+**Answer:** Replace this text with your answer.
+
+
+Compute the *mean* defending ability.
+
+```{r exercise5_mean, error = T}
+# Replace this comment with your code
+
+```
+
+Would you expect the median defending ability to fall above or below the mean?
+
+**Answer:** The median defending ability should fall...replace this text with your answer.
+
+
+
+\newpage
+
+### Exercise 6
+
+Using the variable `defending`, create the sampling distribution of the sample mean for random samples of size *25*. 
+
+```{r exercise6, error = T}
+# Replace this comment with your code
+
+```
+
+First, comment on the (approximate) shape of the sampling distribution. 
+
+**Answer:** Replace this text with your answer.
+
+
+Next, approximate (eyeball) the mean of the sampling distribution.
+
+**Answer:** Replace this text with your answer.
+
+
+Finally, answer the following question. The subtitle of the plots provides two values - (1) the number of random samples drawn and (2) the size of each sample drawn. Which of these values must be large enough in order to use the results of the Central Limit Theorem?
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+### Exercise 7
+
+Using the variable `defending`, create the sampling distribution of the sample mean for random samples of size *100*.  
+
+```{r exercise7, error = T}
+# Replace this comment with your code
+
+```
+
+How does the *center* of this sampling distribution compare to the sampling distribution from Exercise 6? 
+
+**Answer:** Replace this text with your answer.
+
+How does the *spread* of this sampling distribution compare to the sampling distribution from Exercise 6?
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+## In Your Own Words (10 points)
+
+After completing the lab exercises above, complete the following four questions. Two of these questions will be selected by our instructional team to be graded for correctness - and will be worth 4 points each. The remaining two questions will be evaluated for completion - and will be worth 1 point each.
+
+### In Your Own Words 1
+
+Would you rather have an 8 a.m. class every day or a three-hour class every Friday afternoon? 
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+### In Your Own Words 2
+
+Suppose the `salary` variable (from the `fifa` data set) was analyzed - and a random sample of 100 salaries was selected. The following incorrect statement was made: 
+
+"With a sample size of 100, the distribution of salaries (for the sample of 100 MLS players) will be approximately normal because of the Central Limit Theorem."
+
+Rewrite this statement to correctly reflect the result of the Central Limit Theorem.  
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+### In Your Own Words 3
+
+Using the data set provided, we find that 96 out of the 680 MLS players (or 14%) have "striker" listed as their primary position. 
+
+Throughout this lab, our population of interest was defined as "all soccer players in the MLS". Knowing that, the value of 14% (or 0.14) should be treated as a *parameter*. 
+
+Identify a new population of interest for which this value should be considered a *statistic*: 
+
+**Answer:** Replace this text with your answer.
+
+Identify a new population of interest for which this value should be considered an *observational unit*:
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+### In Your Own Words 4
+
+Another variable included in the original data set (but not in the data provided to you) was `overall`. This variable measures the overall skill of a player (out of 100 points). 
+
+The sampling distribution of the sample mean for random samples of size *50* was created and is provided below. 
+
+![](images/overall_sampling_distribution.jpeg)
+
+The sampling distribution is bell-shaped, but what about the population distribution for the variable `overall`? Can we determine if the shape of the population distribution for the `overall` variable is also normally distributed? 
+
+In other words, if we were to plot the histogram of the variable `overall` for all 680 MLS players, do we know whether the histogram will follow a normal distribution based on the sampling distribution provided above? Explain your answer. 
+
+**Answer:** Replace this text with your answer.
+
+
+
+\newpage
+
+## Submission Instructions
+
+Carefully follow the instructions below to properly submit your completed work.
+
+1. At the top of the document, updated the `author` field (in quotes!). Do not change any of the other fields (title, date, output) at the top of the document.
+
+2. Click the **Knit** button. (*If you receive an error, check out the file titled "Tips_and_Common_Errors" found in the bottom right window.*)
+
+3. Click on the file titled `Lab2_Assignment.pdf` in the bottom right window and confirm that your work has knitted properly. 
+
+4. In the bottom right window, check the box next to `Lab2_Assignment.pdf`
+
+5. Click More > Export. Note: you may see a gear icon instead of "More".
+
+6. Click Download and save the file to your computer. Do not change the name of the file (Lab2_Assignment.pdf). 
+
+7. Head to Gradescope and navigate to the corresponding assignment. 
+
+8. Click "Submit PDF" and upload your saved `Lab2_Assignment.pdf` file. 
+
+9. Assign the pages of your document to the corresponding questions in Gradescope.
+
+10. Click "Submit". Confirm that the pages of your document match the corresponding questions in Gradescope.
+
+Note: you can resubmit as many times as needed until the posted deadline. 
+
+
